@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Verification Required</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+            padding: 40px;
+        }
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .warning {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            color: #856404;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.1);
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #667eea;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #5568d3;
+        }
+        .info-text {
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+        .security-badge {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .education-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(220, 53, 69, 0.95);
+            color: white;
+            padding: 20px;
+            text-align: center;
+            display: none;
+            z-index: 10;
+        }
+        .education-overlay.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="education-overlay" id="overlay">
+        <h3>🚨 SIMULATED PHISHING ATTACK 🚨</h3>
+        <p>This is an educational demonstration. Real credentials will NOT be collected.</p>
+    </div>
+
+    <div class="container">
+        <div class="logo">
+            <h1>🔒 Account Verification</h1>
+            <p style="color: #666;">Unusual activity detected on your account</p>
+        </div>
+
+        <div class="warning">
+            ⚠️ <strong>Security Alert:</strong> Please verify your account immediately to secure it.
+        </div>
+
+        <form onsubmit="submitPhishing(event)">
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    placeholder="your.email@example.com"
+                    required
+                />
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    placeholder="••••••••"
+                    required
+                />
+            </div>
+
+            <button type="submit">Verify Account</button>
+        </form>
+
+        <div class="info-text">
+            By verifying, you're protecting your account from unauthorized access.
+        </div>
+
+        <div class="security-badge">
+            🔒 Secure Connection (SSL)
+        </div>
+    </div>
+
+    <script>
+        // Show education overlay immediately
+        document.getElementById('overlay').classList.add('show');
+
+        function submitPhishing(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            // Show educational message
+            alert('⚠️ EDUCATIONAL DEMO\n\nIn a REAL phishing attack, your credentials would now be stolen.\n\nYour login details will NOT be saved. This is for learning purposes only.\n\nGo back to learn how to identify such attacks!');
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // Log simulation activity
+        console.log('[PHISHING SIMULATION] User viewed fake reset form');
+    </script>
+</body>
+</html>

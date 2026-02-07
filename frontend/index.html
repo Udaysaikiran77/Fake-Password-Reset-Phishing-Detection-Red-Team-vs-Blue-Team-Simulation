@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Detection System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo-icon">🔐</span>
+                <h1>PhishGuard</h1>
+            </div>
+            <p class="nav-subtitle">Smart Phishing Detection</p>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Protect Yourself from Phishing Attacks</h2>
+                <p>Learn to identify fake password reset links and stay secure online</p>
+            </div>
+        </section>
+
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-button active" data-tab="email-simulator">
+                <span class="tab-icon">📧</span>
+                <span class="tab-label">Email Simulator</span>
+            </button>
+            <button class="tab-button" data-tab="link-validator">
+                <span class="tab-icon">🔍</span>
+                <span class="tab-label">Link Validator</span>
+            </button>
+            <button class="tab-button" data-tab="education">
+                <span class="tab-icon">📚</span>
+                <span class="tab-label">Learn Security</span>
+            </button>
+        </div>
+
+        <!-- TAB 1: Email Simulator -->
+        <section id="email-simulator" class="tab-content active">
+            <div class="tab-header">
+                <h2>🎯 Email Simulator</h2>
+                <p>Explore real and fake password reset emails side-by-side</p>
+            </div>
+
+            <div class="scenarios-grid">
+                <button class="scenario-card genuine" onclick="generateEmail('legitimate')">
+                    <div class="card-icon">✅</div>
+                    <h3>Genuine Email</h3>
+                    <p>Legitimate password reset</p>
+                </button>
+                <button class="scenario-card phishing" onclick="generateEmail('phishing_typo')">
+                    <div class="card-icon">⚠️</div>
+                    <h3>Typo Domain</h3>
+                    <p>Domain misspelling trick</p>
+                </button>
+                <button class="scenario-card phishing" onclick="generateEmail('phishing_shortened')">
+                    <div class="card-icon">🔗</div>
+                    <h3>Shortened URL</h3>
+                    <p>Hidden destination</p>
+                </button>
+                <button class="scenario-card phishing" onclick="generateEmail('phishing_suspicious')">
+                    <div class="card-icon">🚩</div>
+                    <h3>Unknown Domain</h3>
+                    <p>Completely fake</p>
+                </button>
+            </div>
+
+            <div id="email-display" class="email-viewer">
+                <p class="empty-state">Select an email type to view</p>
+            </div>
+
+            <div class="action-bar">
+                <button class="btn btn-primary" onclick="analyzeEmail()">
+                    Analyze This Link →
+                </button>
+            </div>
+        </section>
+
+        <!-- TAB 2: Link Validator -->
+        <section id="link-validator" class="tab-content">
+            <div class="tab-header">
+                <h2>🔬 Link Validator</h2>
+                <p>Paste any link to analyze its safety and risk level</p>
+            </div>
+
+            <div class="validator-card">
+                <div class="input-section">
+                    <label for="url-input">Enter password reset link:</label>
+                    <div class="input-wrapper">
+                        <input 
+                            type="text" 
+                            id="url-input" 
+                            placeholder="https://accounts.example.com/reset?token=..."
+                            class="url-input"
+                        />
+                        <button class="btn btn-validate" onclick="validateLink()">Check Link</button>
+                    </div>
+                </div>
+
+                <div class="quick-examples">
+                    <p><strong>Try These Examples:</strong></p>
+                    <div class="example-buttons">
+                        <button class="example-btn safe" onclick="quickTest('https://accounts.google.com/reset?token=abc123')">
+                            ✅ Safe: google.com
+                        </button>
+                        <button class="example-btn danger" onclick="quickTest('https://accounts.g00gle.com/reset?token=abc123')">
+                            🚩 Phishing: g00gle
+                        </button>
+                        <button class="example-btn danger" onclick="quickTest('http://bit.ly/reset123')">
+                            🚩 Danger: bit.ly
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Validation Result -->
+            <div id="validation-result" class="result-box" style="display: none;">
+                <div id="result-content"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: Security Education -->
+        <section id="education" class="tab-content">
+            <div class="tab-header">
+                <h2>🎓 Learn Security</h2>
+                <p>Essential knowledge to protect yourself from phishing</p>
+            </div>
+
+            <div id="education-content" class="tips-grid">
+                <div class="loading">Loading security guides...</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Phishing Detection Modal -->
+    <div id="phishing-modal" class="modal" style="display: none;">
+        <div class="modal-overlay" onclick="closePhishingModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closePhishingModal()">×</button>
+            <div class="modal-icon">⚠️</div>
+            <h2>Phishing Attack Detected!</h2>
+            <p>This link shows signs of a phishing attack.</p>
+            <div class="modal-details">
+                <p><strong>What you learned:</strong></p>
+                <ul>
+                    <li>Real threats look professional</li>
+                    <li>Small details matter</li>
+                    <li>Always verify before clicking</li>
+                </ul>
+            </div>
+            <button class="btn btn-primary" onclick="closePhishingModal()">I Understand</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

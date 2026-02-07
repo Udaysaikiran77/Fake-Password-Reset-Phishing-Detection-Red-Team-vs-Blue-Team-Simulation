@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard - Email Security Demo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="logo-icon">🔐</span>
+                <h1>PhishGuard</h1>
+            </div>
+            <p class="nav-subtitle">Phishing Email Security Analysis</p>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- ===== HOME PAGE (Initial State) ===== -->
+        <section id="home-page" class="page active">
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="login-header">
+                        <h1>Welcome Back</h1>
+                        <p>Sign in to your account</p>
+                    </div>
+
+                    <form class="login-form" onsubmit="return false;">
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                placeholder="your@email.com"
+                                required
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                placeholder="••••••••"
+                                required
+                            />
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large">
+                            Sign In
+                        </button>
+                    </form>
+
+                    <div class="login-divider">
+                        <span>or</span>
+                    </div>
+
+                    <button class="btn btn-secondary btn-large" onclick="goToForgotPassword()">
+                        Forgot Password?
+                    </button>
+
+                    <div class="login-demo-note">
+                        <p>💡 <strong>Demo:</strong> Click "Forgot Password?" to trigger a password reset email</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== FORGOT PASSWORD PAGE ===== -->
+        <section id="forgot-page" class="page">
+            <div class="back-button">
+                <button class="btn-back" onclick="goToHome()">← Back to Login</button>
+            </div>
+
+            <div class="forgot-container">
+                <div class="forgot-card">
+                    <div class="forgot-header">
+                        <h2>Reset Your Password</h2>
+                        <p>Enter your email to receive a password reset link</p>
+                    </div>
+
+                    <form class="forgot-form" onsubmit="return false;">
+                        <div class="form-group">
+                            <label for="reset-email">Email Address</label>
+                            <input 
+                                type="email" 
+                                id="reset-email" 
+                                placeholder="your@email.com"
+                                required
+                            />
+                        </div>
+
+                        <div class="scenario-selector">
+                            <p><strong>Receive email from:</strong></p>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="scenario" value="legitimate" checked />
+                                    <span class="radio-label">
+                                        <span class="badge genuine">✅ Legitimate</span>
+                                        Official company email
+                                    </span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="scenario" value="phishing_typo" />
+                                    <span class="radio-label">
+                                        <span class="badge phishing">⚠️ Phishing</span>
+                                        Domain typo (g00gle)
+                                    </span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="scenario" value="phishing_shortened" />
+                                    <span class="radio-label">
+                                        <span class="badge phishing">⚠️ Phishing</span>
+                                        Shortened URL (bit.ly)
+                                    </span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="scenario" value="phishing_suspicious" />
+                                    <span class="radio-label">
+                                        <span class="badge phishing">⚠️ Phishing</span>
+                                        Unknown domain
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-primary btn-large" onclick="sendResetEmail()">
+                            Send Reset Email
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== EMAIL RECEIVED PAGE ===== -->
+        <section id="email-page" class="page">
+            <div class="back-button">
+                <button class="btn-back" onclick="goToForgotPassword()">← Back</button>
+            </div>
+
+            <div class="email-section">
+                <div class="email-status">
+                    <div class="status-icon">📧</div>
+                    <h2>Password Reset Email Received</h2>
+                    <p id="email-from" class="email-from">From: security@company.com</p>
+                </div>
+
+                <!-- Email Preview -->
+                <div id="email-viewer" class="email-viewer">
+                    <p class="empty-state">Loading email...</p>
+                </div>
+
+                <!-- Analysis Section -->
+                <div class="analysis-section">
+                    <h3>🔵 Blue Team Analysis</h3>
+                    <p>Analyze this email to determine if it's safe or a phishing attempt</p>
+                    
+                    <div class="analysis-buttons">
+                        <button class="btn btn-analysis" onclick="analyzeEmailLink()">
+                            🔍 Analyze Password Reset Link
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== ANALYSIS RESULT PAGE ===== -->
+        <section id="analysis-page" class="page">
+            <div class="back-button">
+                <button class="btn-back" onclick="goToEmail()">← Back to Email</button>
+            </div>
+
+            <div class="analysis-container">
+                <div id="analysis-result" class="result-box">
+                    <div class="loading">Analyzing email link...</div>
+                </div>
+
+                <div class="next-actions">
+                    <button class="btn btn-secondary" onclick="goToHome()">
+                        ← Try Another Email
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Phishing Warning Modal -->
+    <div id="phishing-modal" class="modal" style="display: none;">
+        <div class="modal-overlay" onclick="closePhishingModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closePhishingModal()">×</button>
+            <div class="modal-icon">🚨</div>
+            <h2>Phishing Email Detected!</h2>
+            <div class="modal-details">
+                <p><strong>This email shows signs of a phishing attack.</strong></p>
+                <p id="phishing-reason" class="reason-text"></p>
+                <div class="phishing-tips">
+                    <p><strong>What you should do:</strong></p>
+                    <ul>
+                        <li>✅ Do NOT click the link</li>
+                        <li>✅ Do NOT enter your credentials</li>
+                        <li>✅ Report to IT security team</li>
+                        <li>✅ Go directly to the official website</li>
+                    </ul>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="closePhishingModal()">I Understand</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
